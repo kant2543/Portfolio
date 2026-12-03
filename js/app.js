@@ -70,7 +70,7 @@ class Component extends DCLogic {
         arcs: ['สมุทรสาคร', 'ราชบุรี', 'เพชรบุรี', 'ประจวบคีรีขันธ์', 'ชุมพร', 'ระนอง', 'สุราษฎร์ธานี'].map(function (t) { return { to: t, label: en(t) }; }),
         bullets: ['Ran sales strategy and branch targets across 7 provinces.', "Set local campaigns against each territory's competitors.", 'Coordinated 30 people across ops, sales and logistics.'],
         proof: '7 provinces · team of 30',
-        photos: [{"src": "assets/img/thumbs/cj-team.jpg", "full": "assets/img/cj-team.jpg", "alt": "The field team"}] },
+        photos: [{"src": "assets/img/thumbs/cj24-fair.jpg", "full": "assets/img/cj24-fair.jpg", "alt": "Store fair at a CJ More branch"}, {"src": "assets/img/thumbs/cj24-store.jpg", "full": "assets/img/cj24-store.jpg", "alt": "Inside a CJ More branch on a busy day"}] },
       { period: 'Mar 2025 – now', org: 'C.J. Express', role: 'Operations Strategy, HQ', area: 'Based in Bangkok · every branch in ' + HQ.length + ' provinces', areaShort: HQ.length + ' provinces',
         base: 'กรุงเทพมหานคร', arcs: hqArcs, impact: HQ,
         bullets: ['Run sales targets, branch analytics and competitor intelligence for every branch.', 'Built the alerting that flags branches with sudden sales gaps.', 'Own new-branch data and automation since Oct 2026.'],
