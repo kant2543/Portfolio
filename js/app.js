@@ -229,10 +229,11 @@ class Component extends DCLogic {
     $('labels').innerHTML = v.labels.map(function (l) { return fill(T.labels, { l: l }); }).join('');
     $('basewrap').innerHTML = v.hasBase ? fill(T.base, v) : '';
     var bullets = (v.pop.bullets || []).map(function (b) { return '<li style="margin-bottom: 4px">' + esc(b) + '</li>'; }).join('');
+    var k = 0;
     var photos = v.hasPhotos ? '<div style="display: grid; grid-template-columns: repeat(' + v.photoCols + ', minmax(0, 1fr)); gap: 6px; margin: 0 0 12px">' +
       v.pop.photos.map(function (ph) {
-        return '<a href="' + esc(ph.full) + '" target="_blank" rel="noopener" style="display: block; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #EEF1EE">' +
-          '<img src="' + esc(ph.src) + '" alt="' + esc(ph.alt) + '" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>';
+        return '<button type="button" data-photo="' + (k++) + '" aria-label="Open photo: ' + esc(ph.alt) + '" style="display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #EEF1EE">' +
+          '<img src="' + esc(ph.src) + '" alt="' + esc(ph.alt) + '" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>';
       }).join('') + '</div>' : '';
     $('card').innerHTML = v.hasActive ? fill(T.card, Object.assign({}, v, { bulletsHtml: bullets, photosHtml: photos })) : '';
     $('journey').innerHTML = v.stops.map(function (s, i) { s.i = i; return fill(T.stops, { s: s }); }).join('');
@@ -254,6 +255,8 @@ class Component extends DCLogic {
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]');
     if (b && last) { last.stops[+b.getAttribute('data-pick')].pick(); return; }
+    var ph = e.target.closest('[data-photo]');
+    if (ph && last && last.pop.photos) { openPhoto(last.pop.photos, +ph.getAttribute('data-photo'), ph); return; }
     var c = e.target.closest('[data-action="close"]');
     if (c && last) last.close();
   });
@@ -273,6 +276,57 @@ class Component extends DCLogic {
         '<div style="font-size: 15px; color: #3B423E">' + esc(c.hook) + '</div></a>';
     }).join('');
   }
+
+
+  /* ---------- photo lightbox ---------- */
+  var lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap'), lbPrev = $('lb-prev'), lbNext = $('lb-next');
+  var lbList = [], lbIdx = 0, lbFrom = null;
+  function showPhoto() {
+    var ph = lbList[lbIdx];
+    lbImg.src = ph.full; lbImg.alt = ph.alt;
+    lbCap.textContent = ph.alt + (lbList.length > 1 ? '  ·  ' + (lbIdx + 1) + ' / ' + lbList.length : '');
+    lbPrev.hidden = lbNext.hidden = lbList.length < 2;
+  }
+  function openPhoto(list, i, from) {
+    lbList = list; lbIdx = i; lbFrom = from;
+    showPhoto();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('lb-close').focus();
+  }
+  function closePhoto() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (lbFrom && document.body.contains(lbFrom)) lbFrom.focus();
+  }
+  function step(d) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showPhoto(); }
+  $('lb-close').addEventListener('click', closePhoto);
+  lbPrev.addEventListener('click', function () { step(-1); });
+  lbNext.addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closePhoto(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closePhoto();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Tab') {
+      // keep focus inside the lightbox
+      var f = [lbPrev, lbNext, $('lb-close')].filter(function (b) { return !b.hidden; });
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
+  /* ---------- preload: thumbnails now, full photos once the page is idle ---------- */
+  var allPhotos = [];
+  comp.chapters().forEach(function (c) { (c.photos || []).forEach(function (ph) { allPhotos.push(ph); }); });
+  allPhotos.forEach(function (ph) { var im = new Image(); im.src = ph.src; });
+  function preloadFull() { allPhotos.forEach(function (ph) { var im = new Image(); im.src = ph.full; }); }
+  window.addEventListener('load', function () {
+    if ('requestIdleCallback' in window) requestIdleCallback(preloadFull, { timeout: 3000 });
+    else setTimeout(preloadFull, 1500);
+  });
 
   render();
 })();

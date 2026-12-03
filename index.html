@@ -36,6 +36,8 @@ a{color:#0B6B43;text-underline-offset:3px}a:hover{color:#074A2E}
 <style>
 html{scroll-behavior:smooth}
 html{scroll-padding-top:72px}
+.lb-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(18,22,20,0.6);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center}.lb-btn:hover{background:rgba(18,22,20,0.9)}.lb-btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+#lightbox[hidden]{display:none!important}
 @media (max-width: 600px){.navbar{padding:10px 16px!important}.nav-brand{font-size:16px!important}.nav-links{gap:16px!important;font-size:14px!important}.nav-cta{padding:8px 12px!important}}
 
 
@@ -410,6 +412,17 @@ img{max-width:100%}
 </section>
 
 <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; border-top: 1px solid #DDE1DD; font-size: 14px; color: #5C645F">© 2026 Kant Lersphuksakit</footer>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo" style="font-family: Inter, system-ui, sans-serif; position: fixed; inset: 0; z-index: 100; background: rgba(18,22,20,0.88); display: flex; align-items: center; justify-content: center; padding: 56px 16px 72px">
+<figure style="margin: 0; max-width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<img id="lb-img" alt="" style="max-width: 100%; max-height: calc(100vh - 160px); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); display: block">
+<figcaption id="lb-cap" style="color: #E9ECE9; font-size: 15px; text-align: center"></figcaption>
+</figure>
+<button id="lb-close" type="button" aria-label="Close photo" class="lb-btn" style="position: absolute; top: 14px; right: 14px"><svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+<button id="lb-prev" type="button" aria-label="Previous photo" class="lb-btn" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></button>
+<button id="lb-next" type="button" aria-label="Next photo" class="lb-btn" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></button>
 </div>
 
 <script src="js/cases.js"></script>
