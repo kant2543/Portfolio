@@ -59,7 +59,7 @@ class Component extends DCLogic {
         proof: 'Tiered egg range' },
       { period: 'Jan – Jun 2024', org: 'Charoen Pokphand', role: "Partnership Lead, Shop-in-Shop at Lotus's", area: "Based in Bangkok · Lotus's in 2 provinces", areaShort: 'Pathum Thani, Ayutthaya',
         base: 'กรุงเทพมหานคร',
-        arcs: [{ to: 'ปทุมธานี', label: "Lotus's" }, { to: 'พระนครศรีอยุธยา', label: "Lotus's" }],
+        arcs: [{ to: 'ปทุมธานี', label: 'Pathum Thani' }, { to: 'พระนครศรีอยุธยา', label: 'Ayutthaya' }],
         bullets: ["Ran the partnership with Lotus's stores in Pathum Thani and Ayutthaya.", 'Designed promo mechanics for trial and repeat purchase.', 'Improved in-store execution to lift conversion.'],
         proof: '+25% category sales' },
       { period: 'Sep 2024 – Feb 2025', org: 'C.J. Express', role: 'Field Operations, West–South', area: 'Based in Bangkok · 7 provinces', areaShort: '7 provinces',
