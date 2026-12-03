@@ -1,35 +1,34 @@
-# Kant Lersphuksakit — Portfolio
+# Kant Lersphuksakit · Portfolio
 
-Personal portfolio site: operations strategy, data & analytics, and internal automation tools.
+Personal portfolio: a career map from field sales to the data and tools behind 2,300 branches.
 
 **Live:** https://kant2543.github.io/portfolio/
 
 ## Structure
 
 ```
-index.html        page layout & static content (About, Skills, Experience, Contact)
-css/style.css     all styles
-js/data.js        ← edit here: experience popup slides + "Tools I've Built" cards
-js/cases.js       ← Case Studies (Decision Lab) — section hidden while empty
+index.html        the page: career map, selected work (mockups), about, contact
+js/app.js         career chapters, map geometry, label layout and page rendering
+js/cases.js       Decision Lab case studies (section hidden while empty)
 case.html         one case page, rendered by js/case.js from ?id=<case id>
-js/main.js        behaviour (nav, animations, modal, contact)
+css/style.css     styles for case.html only
 assets/
   profile.jpg     profile photo
-  img/            gallery images used in js/data.js
+  img/            older experience photos (not used by index.html)
 .nojekyll         tells GitHub Pages to serve files as-is
 ```
 
 ## Update content
 
-- **Add a project:** add an object to `window.PROJECTS` in `js/data.js`.
-- **Add a photo to an experience popup:** put the image in `assets/img/` and set `img: 'assets/img/your-file.jpg'` on the slide (`img: null` shows a placeholder).
-- **Change experience bullets / stats:** edit `index.html` directly.
-- **Add a case study:** add an object to `window.CASES` in `js/cases.js` (shape documented at the top of the file). It appears on the homepage and at `case.html?id=<id>`. Cases come from weekend sharpening sessions in KantOS (skill `kantos-sharpen`).
+- **Career chapters** (timeline, map arcs, popup card): edit `chapters()` in `js/app.js`. Provinces are referenced by their Thai names.
+- **Selected work and Also built:** the four featured projects are static markup in `index.html`; the "Also built" list is `others` in `js/app.js`.
+- **Add a case study:** add an object to `window.CASES` in `js/cases.js` (shape documented at the top of the file). It appears on the homepage and at `case.html?id=<id>`.
 
-## Deploy (GitHub Pages)
+## Data notes
 
-1. Push these files to the root of the `main` branch.
-2. Repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save.
-3. The site goes live at `https://<username>.github.io/<repo>/` within a minute or two.
+- Province boundaries: OpenGISData-Thailand (GeoJSON). Neighbouring countries: Natural Earth.
+- Every project screen on the page is a mockup with demo data. Real tools and data are internal.
 
-No build step — plain HTML, CSS and JavaScript.
+## Deploy
+
+Push to `main`. GitHub Pages serves the repo root. No build step.
