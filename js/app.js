@@ -190,7 +190,7 @@ class Component extends DCLogic {
       next: function () { self.setState({ active: nxt, run: self.state.run + 1, fast: false }); },
       close: function () { self.setState({ active: null, run: self.state.run + 1, fast: false }); },
       others: [
-        { name: 'Fair Registration System', desc: 'Branch managers book in-store fairs on a calendar, with rolling booking windows, Excel bulk upload and HQ-configured special events.', stack: 'Apps Script · Sheets' },
+        { name: 'Fair Registration System', desc: 'Area and regional managers book in-store fairs on a calendar, with booking windows, Excel bulk upload and HQ-configured special events. Four major versions so far.', stack: 'Apps Script · Sheets' },
         { name: 'Branch Analytics Map', desc: 'Network map with competitor layers, distance analysis and an AI assistant for one-off questions.', stack: 'Leaflet · OpenAI API' },
         { name: 'Sales Gap Alerting', desc: 'Daily BigQuery jobs compare each branch to its own baseline and flag sudden sales gaps the same day.', stack: 'BigQuery · Scheduled queries' },
         { name: 'Target Revise App', desc: 'Area teams move sales targets between branches within set limits.', stack: 'Apps Script · Sheets' },
