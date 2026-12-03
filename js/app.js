@@ -44,7 +44,7 @@ class Component extends DCLogic {
     var count = {};
     HQ.forEach(function (th) { var r = g.P[g.byTh[th]][2]; count[r] = (count[r] || 0) + 1; });
     var hqArcs = Object.keys(REP).filter(function (r) { return count[r]; }).map(function (r) {
-      return { to: REP[r], label: REG[r] + ' · ' + count[r], region: r };
+      return { to: REP[r], label: REG[r] + ' · ' + count[r], region: r, side: r === 'West' ? 'L' : null };
     });
     function en(th) { return g.P[g.byTh[th]][1]; }
     return [
@@ -103,7 +103,7 @@ class Component extends DCLogic {
         arcs.push({ d: d, disp: 'inline', stroke: tone.stroke,
           draw: 'draw' + v + ' ' + DUR.toFixed(2) + 's cubic-bezier(.45,.05,.35,1) ' + start.toFixed(2) + 's both',
           fly: 'fly' + v + ' ' + DUR.toFixed(2) + 's cubic-bezier(.45,.05,.35,1) ' + start.toFixed(2) + 's both' });
-        labels.push({ px: x1 / 1000 * 100, py: y1 / 1814 * 100, text: arc.label, bg: tone.label,
+        labels.push({ px: x1 / 1000 * 100, py: y1 / 1814 * 100, text: arc.label, bg: tone.label, force: arc.side || null,
           anim: 'pop' + v + ' ' + (0.35 * f).toFixed(2) + 's ease-out ' + end.toFixed(2) + 's both' });
         if (ti !== bi) { fl['p' + ti] = tone.fill; fl['t' + ti] = end.toFixed(2); }
         if (arc.region) arrive[arc.region] = end;
@@ -123,13 +123,18 @@ class Component extends DCLogic {
     labels.forEach(function (l) {
       // label width as % of a ~300px-wide map
       var w = (String(l.text).length * 6.4 + 16) / 300 * 100;
+      l.w = w;
+      if (l.force === 'L' && l.px - OFFX - w < 1) {
+        // forced to the left but no room: pin the label to the left edge, just above its province
+        l.side = 'L'; l.edge = true; l.ly = l.py - 6; return;
+      }
       var side = l.px < 30 ? 'L' : 'R';
       if (side === 'L' && l.px - OFFX - w < 1) side = 'R';
       if (side === 'R' && l.px + OFFX + w > 99) side = 'L';
       l.side = side; l.ly = l.py;
     });
     ['L', 'R'].forEach(function (side) {
-      var g = labels.filter(function (l) { return l.side === side; }).sort(function (a, b) { return a.py - b.py; });
+      var g = labels.filter(function (l) { return l.side === side && !l.edge; }).sort(function (a, b) { return a.py - b.py; });
       for (var q = 1; q < g.length; q++) if (g[q].ly < g[q - 1].ly + GAPY) g[q].ly = g[q - 1].ly + GAPY;
       var over = g.length ? g[g.length - 1].ly - 96 : 0;
       if (over > 0) g.forEach(function (l) { l.ly -= over; });
@@ -138,7 +143,7 @@ class Component extends DCLogic {
     labels.forEach(function (l) {
       var w = (String(l.text).length * 6.4 + 16) / 300 * 100;
       var lx = l.side === 'L' ? l.px - OFFX : l.px + OFFX;
-      l.x0 = l.side === 'L' ? lx - w : lx; l.x1 = l.x0 + w;
+      l.x0 = l.edge ? 1 : (l.side === 'L' ? lx - w : lx); l.x1 = l.x0 + w;
     });
     // the base pin is an obstacle too, so no label sits on top of it
     var placed = base ? [{ x0: parseFloat(base.x) - 4, x1: parseFloat(base.x) + 4, ly: parseFloat(base.y) }] : [];
@@ -153,9 +158,10 @@ class Component extends DCLogic {
       placed.push(l);
     });
     labels = labels.map(function (l) {
-      var lx = l.side === 'L' ? l.px - OFFX : l.px + OFFX;
-      return { x: lx.toFixed(2), y: l.ly.toFixed(2), tx: l.side === 'L' ? '-100%' : '0%', text: l.text, anim: l.anim, bg: l.bg,
-        x1: (l.px * 10).toFixed(0), y1: (l.py * 18.14).toFixed(0), x2: (lx * 10).toFixed(0), y2: (l.ly * 18.14).toFixed(0) };
+      var lx = l.edge ? 1 : (l.side === 'L' ? l.px - OFFX : l.px + OFFX);
+      var lineX = l.edge ? 1 + l.w : lx;
+      return { x: lx.toFixed(2), y: l.ly.toFixed(2), tx: (l.side === 'L' && !l.edge) ? '-100%' : '0%', text: l.text, anim: l.anim, bg: l.bg,
+        x1: (l.px * 10).toFixed(0), y1: (l.py * 18.14).toFixed(0), x2: (lineX * 10).toFixed(0), y2: (l.ly * 18.14).toFixed(0) };
     });
     for (var li = 0; li < 7; li++) slots['ln' + li] = labels[li] ? { x1: labels[li].x1, y1: labels[li].y1, x2: labels[li].x2, y2: labels[li].y2, disp: 'inline', anim: labels[li].anim } : { x1: 0, y1: 0, x2: 0, y2: 0, disp: 'none', anim: 'none' };
     for (var s = 0; s < 7; s++) slots['a' + s] = arcs[s] || { d: 'M0 0', disp: 'none', draw: 'none', fly: 'none', stroke: 'none' };
