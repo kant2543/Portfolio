@@ -229,6 +229,19 @@ class Component extends DCLogic {
     $('journey').innerHTML = v.stops.map(function (s, i) { s.i = i; return fill(T.stops, { s: s }); }).join('');
   }
 
+  // smooth scroll for in-page links (falls back to a jump when the visitor prefers reduced motion)
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href').slice(1);
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]');
     if (b && last) { last.stops[+b.getAttribute('data-pick')].pick(); return; }
