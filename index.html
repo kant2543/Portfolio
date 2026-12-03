@@ -34,7 +34,10 @@ a{color:#0B6B43;text-underline-offset:3px}a:hover{color:#074A2E}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth}
+html{scroll-padding-top:72px}
+@media (max-width: 600px){.navbar{padding:10px 16px!important}.nav-brand{font-size:16px!important}.nav-links{gap:16px!important;font-size:14px!important}.nav-cta{padding:8px 12px!important}}
+
 
 img{max-width:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -44,14 +47,16 @@ img{max-width:100%}
 <div style="font-family: Inter, system-ui, sans-serif; color: #121614; background: #F5F6F4; font-variant-numeric: tabular-nums; line-height: 1.6">
 
 <!-- NAV -->
-<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 24px 32px">
-<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #121614; text-decoration: none">Kant Lersphuksakit</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(245,246,244,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #DDE1DD">
+<nav class="navbar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; max-width: 1200px; margin: 0 auto; padding: 14px 32px">
+<a href="#top" class="nav-brand" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #121614; text-decoration: none">Kant Lersphuksakit</a>
+<div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
 <a href="#work" style="color: #3B423E; text-decoration: none">Work</a>
 <a href="#about" style="color: #3B423E; text-decoration: none">About</a>
-<a href="#contact" style="color: #F5F6F4; background: #121614; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 500">Contact</a>
+<a href="#contact" class="nav-cta" style="color: #F5F6F4; background: #121614; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 500">Contact</a>
 </div>
 </nav>
+</header>
 
 <!-- HERO + CAREER MAP -->
 <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 16px 32px 96px">
